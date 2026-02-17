@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watson Strategy | Your Mission. Our Commitment.</title>
+<meta name="description" content="Service-disabled veteran-owned professional services firm empowering government agencies to achieve operational excellence through reliable support, strategic process improvements, and technology solutions.">
+<link rel="icon" type="image/png" href="logo-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--navy: #1a2332;
+--cream: #f5f1e8;
+--accent: #4a90e2;
+--text-light: #e8e4d9;
+--text-muted: #a09888;
+}
+
+```
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Outfit', -apple-system, sans-serif;
+background: var(--navy);
+color: var(--cream);
+line-height: 1.6;
+overflow-x: hidden;
+}
+
+/* Animated gradient background */
+body::before {
+content: '';
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background:
+radial-gradient(circle at 20% 30%, rgba(74, 144, 226, 0.08) 0%, transparent 50%),
+radial-gradient(circle at 80% 70%, rgba(74, 144, 226, 0.05) 0%, transparent 50%);
+pointer-events: none;
+z-index: 0;
+}
+
+.container {
+position: relative;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 2rem;
+z-index: 1;
+}
+
+/* Header & Navigation */
+header {
+padding: 1.5rem 0;
+position: sticky;
+top: 0;
+background: rgba(26, 35, 50, 0.95);
+backdrop-filter: blur(10px);
+z-index: 100;
+border-bottom: 1px solid rgba(245, 241, 232, 0.1);
+}
+
+nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.logo-nav {
+height: 45px;
+transition: transform 0.3s ease;
+}
+
+.logo-nav:hover {
+transform: scale(1.05);
+}
+
+.nav-links {
+display: flex;
+gap: 2.5rem;
+list-style: none;
+}
+
+.nav-links a {
+color: var(--cream);
+text-decoration: none;
+font-weight: 500;
+font-size: 0.95rem;
+letter-spacing: 0.3px;
+position: relative;
+transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+content: '';
+position: absolute;
+bottom: -5px;
+left: 0;
+width: 0;
+height: 2px;
+background: var(--accent);
+transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+color: var(--accent);
+}
+
+.nav-links a:hover::after {
+width: 100%;
+}
+
+.cta-button {
+background: var(--accent);
+color: white;
+padding: 0.7rem 1.8rem;
+border-radius: 6px;
+text-decoration: none;
+font-weight: 600;
+font-size: 0.95rem;
+transition: all 0.3s ease;
+border: 2px solid var(--accent);
+}
+
+.cta-button:hover {
+background: transparent;
+color: var(--accent);
+transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero {
+padding: 6rem 0 5rem;
+text-align: center;
+animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.hero-logo {
+max-width: 600px;
+width: 90%;
+height: auto;
+margin: 0 auto 2rem;
+display: block;
+filter: drop-shadow(0 4px 20px rgba(74, 144, 226, 0.15));
+}
+
+.badge {
+display: inline-block;
+background: rgba(74, 144, 226, 0.15);
+color: var(--accent);
+padding: 0.5rem 1.2rem;
+border-radius: 30px;
+font-size: 0.9rem;
+font-weight: 600;
+margin-bottom: 2rem;
+border: 1px solid rgba(74, 144, 226, 0.3);
+}
+
+.hero h1 {
+font-size: 3.5rem;
+font-weight: 700;
+margin-bottom: 1.5rem;
+line-height: 1.1;
+letter-spacing: -1px;
+}
+
+.hero .tagline {
+font-size: 1.3rem;
+color: var(--text-muted);
+margin-bottom: 1.5rem;
+font-weight: 400;
+}
+
+.hero .description {
+font-size: 1.1rem;
+color: var(--text-light);
+max-width: 800px;
+margin: 0 auto 3rem;
+line-height: 1.7;
+}
+
+/* Section Styling */
+section {
+padding: 5rem 0;
+}
+
+.section-title {
+font-size: 2.5rem;
+font-weight: 700;
+margin-bottom: 1rem;
+text-align: center;
+letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+text-align: center;
+color: var(--text-muted);
+font-size: 1.1rem;
+margin-bottom: 3rem;
+max-width: 700px;
+margin-left: auto;
+margin-right: auto;
+}
+
+/* Services Grid */
+.services-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 2rem;
+margin-top: 3rem;
+}
+
+.service-card {
+background: rgba(245, 241, 232, 0.03);
+border: 1px solid rgba(245, 241, 232, 0.1);
+border-radius: 12px;
+padding: 2rem;
+transition: all 0.3s ease;
+}
+
+.service-card:hover {
+transform: translateY(-5px);
+background: rgba(245, 241, 232, 0.05);
+border-color: rgba(74, 144, 226, 0.3);
+}
+
+.service-icon {
+font-size: 2.5rem;
+margin-bottom: 1rem;
+display: block;
+}
+
+.service-card h3 {
+font-size: 1.3rem;
+margin-bottom: 0.8rem;
+color: var(--cream);
+font-weight: 600;
+}
+
+.service-card p {
+color: var(--text-light);
+font-size: 0.95rem;
+line-height: 1.6;
+}
+
+/* Values Section */
+.values {
+background: rgba(245, 241, 232, 0.02);
+border-top: 1px solid rgba(245, 241, 232, 0.1);
+border-bottom: 1px solid rgba(245, 241, 232, 0.1);
+}
+
+.values-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 2.5rem;
+margin-top: 3rem;
+}
+
+.value-item {
+text-align: center;
+}
+
+.value-icon {
+font-size: 3rem;
+margin-bottom: 1rem;
+}
+
+.value-item h3 {
+font-size: 1.2rem;
+margin-bottom: 0.8rem;
+color: var(--cream);
+font-weight: 600;
+}
+
+.value-item p {
+color: var(--text-muted);
+font-size: 0.95rem;
+line-height: 1.6;
+}
+
+/* Why Choose Section */
+.why-choose {
+background: rgba(74, 144, 226, 0.03);
+}
+
+.features-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2rem;
+margin-top: 3rem;
+}
+
+.feature-card {
+background: rgba(245, 241, 232, 0.03);
+border: 1px solid rgba(245, 241, 232, 0.1);
+border-radius: 12px;
+padding: 2rem;
+transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+transform: translateY(-5px);
+background: rgba(245, 241, 232, 0.05);
+border-color: rgba(74, 144, 226, 0.3);
+}
+
+.feature-card h3 {
+font-size: 1.3rem;
+margin-bottom: 1rem;
+color: var(--accent);
+font-weight: 600;
+}
+
+.feature-card p {
+color: var(--text-light);
+line-height: 1.7;
+}
+
+/* Stats Section */
+.stats {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 2rem;
+text-align: center;
+margin: 4rem 0;
+}
+
+.stat-item {
+padding: 2rem;
+}
+
+.stat-number {
+font-size: 3rem;
+font-weight: 700;
+color: var(--accent);
+font-family: 'Space Mono', monospace;
+}
+
+.stat-label {
+color: var(--text-muted);
+font-size: 0.95rem;
+margin-top: 0.5rem;
+}
+
+/* Contact Section */
+.contact {
+text-align: center;
+padding: 6rem 0;
+background: rgba(245, 241, 232, 0.02);
+}
+
+.contact-info {
+margin: 3rem auto;
+max-width: 600px;
+}
+
+.contact-item {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 1rem;
+padding: 1.2rem;
+margin: 1rem 0;
+background: rgba(245, 241, 232, 0.03);
+border-radius: 8px;
+transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+background: rgba(245, 241, 232, 0.05);
+transform: translateX(5px);
+}
+
+.contact-icon {
+font-size: 1.5rem;
+color: var(--accent);
+}
+
+.contact-item a {
+color: var(--cream);
+text-decoration: none;
+font-size: 1.1rem;
+transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+color: var(--accent);
+}
+
+/* Footer */
+footer {
+border-top: 1px solid rgba(245, 241, 232, 0.1);
+padding: 3rem 0;
+text-align: center;
+color: var(--text-muted);
+font-size: 0.9rem;
+}
+
+/* Mobile Menu Toggle */
+.mobile-menu-toggle {
+display: none;
+background: none;
+border: none;
+color: var(--cream);
+font-size: 1.5rem;
+cursor: pointer;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+.nav-links {
+display: none;
+}
+
+.mobile-menu-toggle {
+display: block;
+}
+
+.hero h1 {
+font-size: 2.5rem;
+}
+
+.hero .tagline {
+font-size: 1.1rem;
+}
+
+.hero-logo {
+max-width: 400px;
+}
+
+.section-title {
+font-size: 2rem;
+}
+
+.services-grid,
+.values-grid,
+.features-grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+```
+
+</head>
+<body>
+<header>
+<nav class="container">
+<img src="logo-icon.png" alt="Watson Strategy" class="logo-nav">
+<ul class="nav-links">
+<li><a href="#services">Services</a></li>
+<li><a href="#values">Values</a></li>
+<li><a href="#why-us">Why Us</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<a href="/cdn-cgi/l/email-protection#d1a1a3bea1bea2b0bda291a6b0a5a2bebffca2a5a3b0a5b4b6a8ffb2bebc" class="cta-button">Get Started</a>
+<button class="mobile-menu-toggle">☰</button>
+</nav>
+</header>
+
+```
+<main>
+<section class="hero">
+<div class="container">
+<img src="logo-full.png" alt="Watson Strategy" class="hero-logo">
+<div class="badge">Service-Disabled Veteran-Owned Small Business</div>
+<h1>Your Mission. Our Commitment.</h1>
+<p class="tagline">Empowering government agencies to achieve operational excellence</p>
+<p class="description">Watson Strategy delivers reliable support, strategic process improvements, and technology solutions that help federal, state, and local government agencies work smarter, move faster, and achieve their missions more effectively.</p>
+<a href="#contact" class="cta-button" style="display: inline-block; margin-top: 1rem;">Let's Talk</a>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+<h2 class="section-title">What We Do</h2>
+<p class="section-subtitle">Comprehensive professional services designed to support mission-critical government operations</p>
+<div class="services-grid">
+<div class="service-card">
+<span class="service-icon">📋</span>
+<h3>Administrative & Operational Support</h3>
+<p>We handle essential operations tasks that keep agencies running—document management, data organization, scheduling coordination, and administrative support that frees your team to focus on mission-critical work.</p>
+</div>
+
+<div class="service-card">
+<span class="service-icon">⚙️</span>
+<h3>Business Process Improvement</h3>
+<p>We analyze workflows, identify inefficiencies, and implement practical solutions that save time, reduce costs, and improve outcomes. From process documentation to workflow redesign, we help agencies operate more effectively.</p>
+</div>
+
+<div class="service-card">
+<span class="service-icon">💻</span>
+<h3>Technology & Systems Support</h3>
+<p>Hands-on support for the technology platforms agencies depend on—system implementation, CRM/Salesforce administration, data management, and reporting solutions that turn information into actionable insights.</p>
+</div>
+
+<div class="service-card">
+<span class="service-icon">🎯</span>
+<h3>Program Coordination & Project Support</h3>
+<p>We help agencies execute programs and initiatives successfully by coordinating stakeholders, managing timelines, tracking deliverables, and ensuring nothing falls through the cracks.</p>
+</div>
+
+<div class="service-card">
+<span class="service-icon">📄</span>
+<h3>Contract & Compliance Support</h3>
+<p>Contract administration, documentation preparation, compliance tracking, and the detailed operational work that keeps government programs on track and audit-ready.</p>
+</div>
+
+<div class="service-card">
+<span class="service-icon">💡</span>
+<h3>Strategic Consulting</h3>
+<p>MBA-level strategic thinking combined with operational expertise to help agencies identify opportunities, solve complex challenges, and implement sustainable improvements.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="values" class="values">
+<div class="container">
+<h2 class="section-title">Our Core Values</h2>
+<p class="section-subtitle">The principles that guide every client engagement</p>
+<div class="values-grid">
+<div class="value-item">
+<div class="value-icon">🎖️</div>
+<h3>Mission First</h3>
+<p>Every engagement is a mission. We approach client work with dedication and focus, understanding that your success directly impacts the communities you serve.</p>
+</div>
+
+<div class="value-item">
+<div class="value-icon">🤝</div>
+<h3>Integrity & Accountability</h3>
+<p>Our word is our bond. We commit to transparent communication, honest assessment, and full accountability for results.</p>
+</div>
+
+<div class="value-item">
+<div class="value-icon">🇺🇸</div>
+<h3>Service & Sacrifice</h3>
+<p>We understand commitment. We bring the same ethos to client relationships—putting mission success above profit and going the extra mile when it matters.</p>
+</div>
+
+<div class="value-item">
+<div class="value-icon">📈</div>
+<h3>Continuous Improvement</h3>
+<p>Good enough isn't good enough. We constantly seek better ways to serve our clients, improve our capabilities, and deliver greater value.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="why-us" class="why-choose">
+<div class="container">
+<h2 class="section-title">Why Choose Watson Strategy</h2>
+<p class="section-subtitle">Enterprise-grade excellence with small business agility</p>
+<div class="features-grid">
+<div class="feature-card">
+<h3>🏢 Fortune 500 Experience with Small Business Benefits</h3>
+<p>Operational expertise from Boeing and federal IT consulting, delivered with the cost-effectiveness and responsiveness of a veteran-owned small business.</p>
+</div>
+
+<div class="feature-card">
+<h3>🏛️ Government-Adjacent Expertise</h3>
+<p>Direct experience supporting government contracts, municipal operations, and highly regulated environments. We understand your compliance requirements and operational constraints.</p>
+</div>
+
+<div class="feature-card">
+<h3>🎓 MBA + Professional Certifications</h3>
+<p>Strategic thinking backed by formal business education (Gardner-Webb University MBA) and technical credentials in business analysis, management consulting, and Salesforce.</p>
+</div>
+
+<div class="feature-card">
+<h3>⚡ Agile & Responsive</h3>
+<p>Direct access to senior leadership, rapid response times, and flexible engagement models that adapt to your agency's evolving needs.</p>
+</div>
+
+<div class="feature-card">
+<h3>✅ Proven Track Record</h3>
+<p>Supported multi-million-dollar municipal contracts, Fortune 500 operations, and complex cross-functional initiatives. We deliver measurable results, not just effort.</p>
+</div>
+
+<div class="feature-card">
+<h3>📍 National Capital Region Based</h3>
+<p>Based in Baltimore, MD with availability throughout DC/MD/VA region for on-site support when needed.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<h2 class="section-title">Proven Results</h2>
+<div class="stats">
+<div class="stat-item">
+<div class="stat-number">$1M+</div>
+<div class="stat-label">Multi-Year Engagement Managed</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">$250K+</div>
+<div class="stat-label">Annual Savings Delivered</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">32%</div>
+<div class="stat-label">Revenue Growth Driven</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">DMV</div>
+<div class="stat-label">National Capital Region</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<div class="container">
+<h2 class="section-title">Ready to Work Together?</h2>
+<p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">Let's discuss how Watson Strategy can support your agency's mission</p>
+
+<div class="contact-info">
+<div class="contact-item">
+<span class="contact-icon">📧</span>
+<a href="/cdn-cgi/l/email-protection#addddfc2ddc2deccc1deeddaccd9dec2c380ded9dfccd9c8cad483cec2c0"><span class="__cf_email__" data-cfemail="1e6e6c716e716d7f726d5e697f6a6d7170336d6a6c7f6a7b7967307d7173">[email&#160;protected]</span></a>
+</div>
+<div class="contact-item">
+<span class="contact-icon">📞</span>
+<a href="tel:+14437624674">(443) 762-4674</a>
+</div>
+<div class="contact-item">
+<span class="contact-icon">📍</span>
+<span>Baltimore, Maryland | Washington DC Metro Area</span>
+</div>
+</div>
+
+<div style="margin-top: 3rem;">
+<a href="/cdn-cgi/l/email-protection#b2c2c0ddc2ddc1d3dec1f2c5d3c6c1dddc9fc1c6c0d3c6d7d5cb9cd1dddf" class="cta-button" style="display: inline-block;">Request Capability Statement</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<d
+```
